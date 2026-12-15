@@ -29,7 +29,7 @@
   --intervalo: clamp(1rem, 2vw, 2rem);
   --linha: 1px solid currentColor;
   /* Substitua none por url("imagens/colagem.webp") para uma arte única. */
-  --colagem: url("imagens/colagem-principal.png");
+  --colagem: url("./imagens/colagem-principal.png");
 }
 
 *, *::before, *::after { box-sizing: border-box; }
