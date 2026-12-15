@@ -7,6 +7,7 @@
   <meta name="description" content="Artigos, livros e projetos de Laura Novaes sobre educação, cultura digital, pensamento crítico e literatura.">
   <meta name="author" content="Laura Novaes">
   <link rel="icon" type="image/png" href="imagens/favicon.png">
+  
   <!-- Ao definir o domínio, incluir aqui o link canonical com a URL absoluta da página. -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -29,11 +30,32 @@
     </nav>
     <details class="busca">
       <summary>Busca no site</summary>
-      <form role="search" action="/busca" method="get">
-        <label for="termo">Pesquisar no site</label>
-        <input id="termo" name="q" type="search" placeholder="Pesquisar no site…" required>
-        <button type="submit">Pesquisar</button>
-      </form>
+
+<form class="busca" role="search" action="/busca" method="get">
+
+  <label for="termo" class="visualmente-oculto">
+    Pesquisar no site
+  </label>
+
+  <input
+    id="termo"
+    class="searchInput"
+    name="q"
+    type="search"
+    placeholder="Pesquisar no site..."
+    required
+  >
+
+  <button
+    class="searchButton"
+    type="submit"
+    aria-label="Pesquisar"
+  >
+    <span class="material-icons">search</span>
+  </button>
+
+</form>
+
     </details>
   </header>
 
@@ -98,14 +120,28 @@
       <!-- Na inicial, selecionar apenas o livro em destaque da lista. -->
       <ul id="lista-livros" data-template="modelo-livro">
         <li>
-          <article class="livro">
-            <div data-imagem="capa"></div>
-            <div>
-              <h3>Diálogos Internos</h3>
-              <p>Um projeto de escrita sobre memória e pertencimento.</p>
-              <a href="/livros/dialogos-internos">Conhecer o livro ↗</a>
-            </div>
-          </article>
+            <article class="livro">
+                <div data-imagem="capa" class="capa-dialogos-internos">
+                    <img
+                        src="./imagens/dialogos-internos.png"
+                        alt="Capa do livro Poemas ao Universo — Diálogos Internos, de Laura Novaes"
+                        width="1071"
+                        height="1469"
+                        loading="lazy"
+                    >
+                </div>
+                <div>
+                    <h3>Diálogos Internos</h3>
+                    <p>
+                        Um projeto de escrita sobre memória
+                        e pertencimento.
+                    </p>
+                    <a href="/livros/dialogos-internos">
+                        Conhecer o livro
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </article>
         </li>
       </ul>
       <p role="status" data-estado="livros"></p>
