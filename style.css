@@ -1,4 +1,4 @@
-/* Inquietações • página inicial
+/* Vir a Ser • página inicial
    Arquivos locais no pacote completo. A segunda fonte de cada src atende
    quem usar o CSS sozinho com conexão à internet. */
 @font-face {
@@ -28,10 +28,10 @@
   --espaco: clamp(1.6rem, 3.6vw, 3.5rem);
   --intervalo: clamp(1rem, 2vw, 2rem);
   --linha: 1px solid currentColor;
-  /* Substitua none por url("imagens/colagem.webp") para uma arte única. */
-  --colagem: url("./imagens/colagem-principal.png");
+  --colagem: url("imagens/colagem-principal.png");
 }
 
+/* Base e acessibilidade */
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul { margin: 0; }
 body {
@@ -94,6 +94,8 @@ h1, h2, h3, .marca {
   font-size: clamp(1rem, 2vw, 1.55rem);
 }
 nav a, .busca summary { display: flex; align-items: center; min-height: 44px; }
+
+/* Pesquisa com details e summary */
 .busca summary {
   justify-content: center;
   width: 46px;
@@ -129,8 +131,12 @@ nav a, .busca summary { display: flex; align-items: center; min-height: 44px; }
 .busca button { background: var(--mangue); color: white; }
 
 /* Abertura. Use a arte inteira ou camadas transparentes com a mesma prancheta. */
-.apresentacao, .livro { display: grid; align-items: center; gap: var(--intervalo); }
-.apresentacao { padding-block: var(--espaco); }
+.apresentacao {
+  display: grid;
+  align-items: center;
+  gap: var(--intervalo);
+  padding-block: var(--espaco);
+}
 .apresentacao p:first-child, .artigo > p:first-of-type, #titulo-livros {
   color: var(--mangue);
   font: 700 clamp(.85rem, 1.4vw, 1.15rem)/1.35 var(--rotulo);
@@ -152,7 +158,7 @@ h1::after {
   background: var(--barro);
   clip-path: polygon(0 25%, 63% 0, 99% 20%, 100% 85%, 22% 100%, 1% 85%);
 }
-.apresentacao p + a, .livro p + a { display: inline-block; margin-top: 1rem; }
+.apresentacao p + a { display: inline-block; margin-top: 1rem; }
 .apresentacao p { max-width: 34ch; }
 .colagem {
   position: relative;
@@ -193,12 +199,19 @@ article h3 + p { margin-top: .6em; }
   color: var(--mangue);
   font: 700 .9rem/1.5 var(--rotulo);
 }
-[data-imagem] { overflow: hidden; }
-[data-imagem="miniatura"], [data-imagem="ilustracao"] {
-  aspect-ratio: 1.4;
+
+/* Miniaturas e ilustrações */
+:is([data-imagem="miniatura"], [data-imagem="ilustracao"]) {
+  overflow: hidden;
   background: var(--areia) center / cover no-repeat;
 }
-[data-imagem] img { width: 100%; height: 100%; object-fit: cover; }
+[data-imagem="miniatura"] { aspect-ratio: 1.4; }
+[data-imagem="ilustracao"] { aspect-ratio: 1.7; margin-bottom: .65rem; }
+:is([data-imagem="miniatura"], [data-imagem="ilustracao"]) img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 /* Livro em destaque */
 section:has(#titulo-livros) {
@@ -207,18 +220,37 @@ section:has(#titulo-livros) {
   margin-bottom: var(--espaco);
   background: var(--areia);
 }
-[data-imagem="capa"] {
-  width: min(70%, 19rem);
-  margin-inline: auto;
-  aspect-ratio: 2/3;
-  background: center / contain no-repeat;
+.livro {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 1.5rem;
 }
-[data-imagem="capa"] img { object-fit: contain; }
 .livro h3 { font-size: clamp(2.7rem, 6vw, 5.8rem); }
 .livro div > a { display: inline-block; margin: .9rem .7rem 0 0; }
 
-/* Galeria e rodapé */
-[data-imagem="ilustracao"] { aspect-ratio: 1.7; margin-bottom: .65rem; }
+/* A arte permanece fixa enquanto a capa se move. */
+.capa-dialogos-internos {
+  --arte-livro: url("./imagens/fundo-dialogos-internos.png");
+}
+[data-imagem="capa"] {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 450px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  background: var(--arte-livro, none) center / contain no-repeat;
+}
+[data-imagem="capa"] img {
+  width: 70%;
+  object-fit: contain;
+  transform: translateX(-5%) rotate(-3deg);
+  filter: brightness(1.12) contrast(1.05)
+          drop-shadow(10px 15px 12px rgba(55, 34, 15, .22));
+}
+
+/* Projetos e rodapé */
 .projeto h3 { font-size: clamp(1.9rem, 3.1vw, 3rem); }
 [data-controles] button { width: 46px; height: 46px; border-radius: 50%; padding: 0; }
 [data-controles] button:disabled { opacity: .55; cursor: default; }
@@ -229,6 +261,7 @@ body > footer {
 }
 body > footer .marca { font-size: clamp(2rem, 4vw, 3.5rem); }
 
+/* Telas pequenas */
 @media (max-width: 30rem) {
   .cabecalho ul { column-gap: .65rem; font-size: .95rem; }
   .cabecalho nav { margin-inline: -.45rem; }
@@ -242,19 +275,27 @@ body > footer .marca { font-size: clamp(2rem, 4vw, 3.5rem); }
 /* Tablet e desktop */
 @media (min-width: 40rem) {
   #lista-projetos, #lista-artigos { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .livro { grid-template-columns: 40% 1fr; }
-  [data-imagem="capa"] { width: min(78%, 18rem); }
 }
 @media (min-width: 48rem) {
   .apresentacao { grid-template-columns: 34% 1fr; }
   h1 { font-size: clamp(3.3rem, 7.5vw, 6.6rem); }
   #lista-artigos { grid-template-columns: repeat(3, minmax(0,1fr)); }
-
+}
+/* A composição do livro muda de coluna somente acima de 768px. */
+@media (width <= 768px) {
+  section:has(#titulo-livros) > header { margin-bottom: 1.5rem; }
+}
+@media (width > 768px) {
+  .livro {
+    grid-template-columns: 45% minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  [data-imagem="capa"] { max-width: 600px; }
+  [data-imagem="capa"] img { width: 68%; }
   section:has(#titulo-livros) > header {
     margin-left: calc(40% + var(--intervalo));
     margin-bottom: 0;
   }
-
 }
 @media (min-width: 60rem) {
   .cabecalho { grid-template-columns: 1fr auto auto; padding-block: 1.25rem; }
@@ -262,15 +303,26 @@ body > footer .marca { font-size: clamp(2rem, 4vw, 3.5rem); }
   .cabecalho .marca { font-size: min(7.6vw, 6.75rem); }
 }
 
+/* Interações e movimento */
 @media (hover: hover) {
   a:hover, summary:hover { color: var(--barro); text-decoration: underline; }
   body > footer a:hover { color: var(--papel); }
+
+  .livro [data-imagem="capa"]:hover img {
+    transform: translateX(-5%) translateY(-15px) rotate(0deg) scale(1.06);
+    filter: brightness(1.16) contrast(1.05)
+            drop-shadow(18px 25px 20px rgba(55, 34, 15, .32));
+  }
 }
+
 @media (prefers-reduced-motion: no-preference) {
   a { transition: color .2s; }
-  [data-imagem] img, h2::before { transition: transform .35s ease-out; }
-  @media (hover: hover) {
-    article:hover [data-imagem]:not([data-imagem="capa"]) img { transform: scale(1.035); }
-    section:hover h2::before { transform: rotate(45deg); }
-  }
+  [data-imagem]:not([data-imagem="capa"]) img,
+  h2::before { transition: transform .35s ease-out; }
+  [data-imagem="capa"] img { transition: transform .5s ease, filter .5s ease; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  article:hover [data-imagem]:not([data-imagem="capa"]) img { transform: scale(1.035); }
+  section:hover h2::before { transform: rotate(45deg) }
 }
