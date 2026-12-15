@@ -1,238 +1,587 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vir a Ser: Educação, tecnologia e poesia</title>
-  <meta name="description" content="Artigos, livros e projetos de Laura Novaes sobre educação, cultura digital, pensamento crítico e literatura.">
-  <meta name="author" content="Laura Novaes">
-  <link rel="icon" type="image/png" href="imagens/favicon.png">
-  
-  <!-- Ao definir o domínio, incluir aqui o link canonical com a URL absoluta da página. -->
-  <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Vir a Ser: Educação, tecnologia e poesia</title>
+
+    <meta name="description"
+          content="Artigos, livros e projetos de Laura Novaes sobre educação, tecnologia, cultura digital e pensamento crítico. Conheça conteúdos gratuitos e exclusivos para assinantes.">
+
+    <meta name="author" content="Laura Novaes">
+
+    <!-- Adicionar a URL canonical após a definição do domínio -->
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="imagens/favicon.png">
 </head>
+
 <body>
-  <!-- Protótipo: substituir exemplos e rotas pelos registros publicados antes de ir ao ar.
-       Gerar os itens iniciais no servidor ou durante a construção da página.
-       Ao atualizar uma lista, substituir os itens correspondentes sem duplicá-los. -->
-  <a href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="cabecalho">
-    <a class="marca" href="/" aria-current="page">Vir a Ser</a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="/artigos">Artigos</a></li>
-        <li><a href="/projetos">Projetos</a></li>
-        <li><a href="/literatura">Literatura</a></li>
-        <li><a href="/livros">Livros</a></li>
-        <li><a href="/sobre">Sobre</a></li>
-      </ul>
-    </nav>
-    <details class="busca">
-      <summary>Busca no site</summary>
+    <!-- Acessibilidade -->
 
-<form class="busca" role="search" action="/busca" method="get">
+    <a href="#conteudo">Pular para o conteúdo</a>
 
-  <label for="termo" class="visualmente-oculto">
-    Pesquisar no site
-  </label>
 
-  <input
-    id="termo"
-    class="searchInput"
-    name="q"
-    type="search"
-    placeholder="Pesquisar no site..."
-    required
-  >
+    <!-- ==================== CABEÇALHO ==================== -->
 
-  <button
-    class="searchButton"
-    type="submit"
-    aria-label="Pesquisar"
-  >
-    <span class="material-icons">search</span>
-  </button>
+    <header class="cabecalho">
 
-</form>
+        <a class="marca" href="./" aria-current="page">
+            Vir a Ser
+        </a>
 
-    </details>
-  </header>
+        <nav aria-label="Principal">
+            <ul>
+                <li>
+                    <a href="/artigos">Artigos</a>
+                </li>
 
-  <main id="conteudo" tabindex="-1">
-    <header class="apresentacao">
-      <div>
-        <p>Por Laura Novaes</p>
-        <h1>Educação, tecnologia e poesia.</h1>
-        <p>Escrevo sobre como a tecnologia muda o jeito de aprender, conviver e imaginar.</p>
-        <a href="/sobre">Sobre mim <span aria-hidden="true">↗</span></a>
-      </div>
-      <!-- Reservar as camadas decorativas da colagem para os arquivos de arte. -->
-      <div class="colagem" aria-hidden="true">
-        <div data-camada="sol"></div>
-        <div data-camada="recife"></div>
-        <div data-camada="cobogo"></div>
-        <div data-camada="caju"></div>
-        <div data-camada="livro"></div>
-      </div>
+                <li>
+                    <a href="/projetos">Projetos</a>
+                </li>
+
+                <li>
+                    <a href="livros/index.html">Livros</a>
+                </li>
+
+                <li>
+                    <a href="/sobre">Sobre</a>
+                </li>
+
+                <li>
+                    <a href="/assinatura" class="botao-assine">
+                        Assine
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Pesquisa -->
+
+        <details class="busca">
+
+            <summary>Busca no site</summary>
+
+            <form role="search" action="/busca" method="get">
+
+                <label for="termo">
+                    Pesquisar no site
+                </label>
+
+                <input
+                    id="termo"
+                    name="q"
+                    type="search"
+                    placeholder="Pesquisar no site…"
+                    required
+                >
+
+                <button type="submit">
+                    Pesquisar
+                </button>
+
+            </form>
+
+        </details>
+
     </header>
 
-    <section aria-labelledby="titulo-artigos">
-      <header>
-        <h2 id="titulo-artigos">Últimas publicações</h2>
-        <a href="/artigos">Todos os artigos <span aria-hidden="true">↗</span></a>
-      </header>
-      <!-- Exibir os três artigos mais recentes, em ordem decrescente de publicação. -->
-      <ul id="lista-artigos" data-template="modelo-artigo">
-        <li>
-          <article class="artigo">
-            <div data-imagem="miniatura"></div>
-            <p>Tecnologia</p>
-            <h3><a href="/artigos/quem-escolhe-o-que-a-gente-ve">Quem escolhe o que a gente vê?</a></h3>
-            <p>Como as recomendações das plataformas influenciam o que chega até nós.</p>
-          </article>
-        </li>
-        <li>
-          <article class="artigo">
-            <div data-imagem="miniatura"></div>
-            <p>Educação</p>
-            <h3><a href="/artigos/o-que-cabe-numa-sala-de-aula">O que cabe numa sala de aula?</a></h3>
-            <p>O que a disposição das carteiras pode ensinar sobre autonomia na escola.</p>
-          </article>
-        </li>
-        <li>
-          <article class="artigo">
-            <div data-imagem="miniatura"></div>
-            <p>Cultura digital</p>
-            <h3><a href="/artigos/a-infancia-do-outro-lado-da-tela">A infância do outro lado da tela</a></h3>
-            <p>Dos desenhos da TV Cultura aos vídeos que começam sozinhos, o que mudou na infância?</p>
-          </article>
-        </li>
-      </ul>
-      <p role="status" data-estado="artigos"></p>
-    </section>
 
-    <section aria-labelledby="titulo-livros">
-      <header>
-        <h2 id="titulo-livros">Livros</h2>
-        <a href="/livros">Todos os livros <span aria-hidden="true">↗</span></a>
-      </header>
-      <!-- Na inicial, selecionar apenas o livro em destaque da lista. -->
-      <ul id="lista-livros" data-template="modelo-livro">
-        <li>
-            <article class="livro">
-                <div data-imagem="capa" class="capa-dialogos-internos">
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+
+    <main id="conteudo" tabindex="-1">
+
+        <!-- ==================== APRESENTAÇÃO ==================== -->
+
+        <header class="apresentacao">
+
+            <div>
+
+                <p>Por Laura Novaes</p>
+
+                <h1>Educação, tecnologia e poesia.</h1>
+
+                <p>
+                    Escrevo sobre como a tecnologia muda o jeito
+                    de aprender, conviver e imaginar.
+                </p>
+
+                <a href="/sobre">
+                    Sobre mim
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+            </div>
+
+            <!-- Colagem principal -->
+
+            <div class="colagem" aria-hidden="true">
+
+                <div data-camada="sol"></div>
+                <div data-camada="recife"></div>
+                <div data-camada="cobogo"></div>
+                <div data-camada="caju"></div>
+                <div data-camada="livro"></div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==================== ARTIGOS ==================== -->
+
+        <section aria-labelledby="titulo-artigos">
+
+            <header>
+
+                <h2 id="titulo-artigos">
+                    Últimas publicações
+                </h2>
+
+                <a href="/artigos">
+                    Todos os artigos
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+            </header>
+
+            <!-- Exibir as três publicações mais recentes -->
+
+            <ul id="lista-artigos" data-template="modelo-artigo">
+
+                <!-- ARTIGO 01 | PÚBLICO -->
+
+                <li>
+
+                    <article class="artigo" data-acesso="publico">
+
+                        <div data-imagem="miniatura"></div>
+
+                        <p class="metadados">
+
+                            <span class="categoria">
+                                Tecnologia
+                            </span>
+
+                            <span aria-hidden="true">·</span>
+
+                            <span class="selo-acesso">
+                                Livre
+                            </span>
+
+                        </p>
+
+                        <h3>
+                            <a href="/artigos/quem-escolhe-o-que-a-gente-ve">
+                                Quem escolhe o que a gente vê?
+                            </a>
+                        </h3>
+
+                        <p>
+                            Como as recomendações das plataformas
+                            influenciam o que chega até nós.
+                        </p>
+
+                    </article>
+
+                </li>
+
+
+                <!-- ARTIGO 02 | ASSINANTE -->
+
+                <li>
+
+                    <article class="artigo" data-acesso="assinante">
+
+                        <div data-imagem="miniatura"></div>
+
+                        <p class="metadados">
+
+                            <span class="categoria">
+                                Educação
+                            </span>
+
+                            <span aria-hidden="true">·</span>
+
+                            <span class="selo-acesso">
+                                Assinantes
+                            </span>
+
+                        </p>
+
+                        <h3>
+                            <a href="/artigos/o-que-cabe-numa-sala-de-aula">
+                                O que cabe numa sala de aula?
+                            </a>
+                        </h3>
+
+                        <p>
+                            O que a disposição das carteiras pode
+                            ensinar sobre autonomia na escola.
+                        </p>
+
+                    </article>
+
+                </li>
+
+
+                <!-- ARTIGO 03 | PÚBLICO -->
+
+                <li>
+
+                    <article class="artigo" data-acesso="publico">
+
+                        <div data-imagem="miniatura"></div>
+
+                        <p class="metadados">
+
+                            <span class="categoria">
+                                Cultura digital
+                            </span>
+
+                            <span aria-hidden="true">·</span>
+
+                            <span class="selo-acesso">
+                                Livre
+                            </span>
+
+                        </p>
+
+                        <h3>
+                            <a href="/artigos/a-infancia-do-outro-lado-da-tela">
+                                A infância do outro lado da tela
+                            </a>
+                        </h3>
+
+                        <p>
+                            Dos desenhos da TV Cultura aos vídeos
+                            que começam sozinhos, o que mudou
+                            na infância?
+                        </p>
+
+                    </article>
+
+                </li>
+
+            </ul>
+
+            <!-- Mensagens de atualização da lista -->
+
+            <p role="status" data-estado="artigos"></p>
+
+        </section>
+
+
+        <!-- ==================== LIVROS ==================== -->
+
+        <section aria-labelledby="titulo-livros">
+
+            <header>
+
+                <h2 id="titulo-livros">
+                    Livros
+                </h2>
+
+                <a href="livros/index.html">
+                    Todos os livros
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+            </header>
+
+            <!-- Exibir apenas o livro em destaque -->
+
+            <ul id="lista-livros" data-template="modelo-livro">
+
+                <li>
+
+                    <article class="livro">
+
+                        <div
+                            data-imagem="capa"
+                            class="capa-dialogos-internos"
+                        >
+
+                            <img
+                                src="imagens/dialogos-internos.png"
+                                alt="Capa do livro Poemas ao Universo — Diálogos Internos, de Laura Novaes"
+                                width="1071"
+                                height="1469"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div>
+
+                            <h3>Diálogos Internos</h3>
+
+                            <p>
+                                Um projeto de escrita sobre
+                                memória e pertencimento.
+                            </p>
+
+                            <a href="livros/dialogos-internos.html">
+                                Conhecer o livro
+                                <span aria-hidden="true">↗</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </li>
+
+            </ul>
+
+            <p role="status" data-estado="livros"></p>
+        </section>
+
+
+
+        <section aria-labelledby="titulo-projetos">
+            <header>
+                <h2 id="titulo-projetos">
+                    Projetos
+                </h2>
+                <a href="/projetos">
+                    Todos os projetos
+                    <span aria-hidden="true">↗</span>
+                </a>
+                <div data-controles="projetos" hidden>
+                    <button
+                        type="button"
+                        aria-controls="lista-projetos"
+                        data-acao="anterior"
+                        aria-label="Projeto anterior"
+                    >
+                        ←
+                    </button>
+                    <button
+                        type="button"
+                        aria-controls="lista-projetos"
+                        data-acao="proximo"
+                        aria-label="Próximo projeto"
+                    >
+                        →
+                    </button>
+                </div>
+            </header>
+
+            <ul id="lista-projetos" data-template="modelo-projeto">
+
+                <li>
+                    <article class="projeto" data-acesso="publico">
+                        <div data-imagem="ilustracao"></div>
+                        <p class="metadados">
+                            <span class="selo-acesso">
+                                Livre
+                            </span>
+                        </p>
+                        <h3>
+                            <a href="/projetos/conscientec">
+                                ConscienTec
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </h3>
+                        <p>
+                            Educação para a cidadania digital,
+                            com foco em privacidade, inteligência
+                            artificial e desinformação.
+                        </p>
+                    </article>
+                </li>
+
+                <li>
+                    <article class="projeto" data-acesso="assinante">
+                        <div data-imagem="ilustracao"></div>
+                        <p class="metadados">
+                            <span class="selo-acesso">
+                                Assinantes
+                            </span>
+
+                        </p>
+                        <h3>
+                            <a href="/projetos/metodologia-concreto-praticas">
+                                Metodologia Concreto: Práticas
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </h3>
+                        <p>
+                            Uma proposta para que cada estudante
+                            mostre o que aprendeu por meio de
+                            diferentes formas de expressão.
+                        </p>
+                    </article>
+                </li>
+
+
+                <li>
+                    <article class="projeto" data-acesso="assinante">
+                        <div data-imagem="ilustracao"></div>
+                        <p class="metadados">
+                            <span class="selo-acesso">
+                                Assinantes
+                            </span>
+                        </p>
+                        <h3>
+                            <a href="/projetos/oficina-de-midia">
+                                Oficina de mídia
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </h3>
+                        <p>
+                            Uma proposta educativa para desenvolver
+                            a leitura crítica das informações
+                            que circulam nas mídias digitais.
+                        </p>
+                    </article>
+                </li>
+            </ul>
+            <p role="status" data-estado="projetos"></p>
+        </section>
+
+
+
+        <section
+            class="assinatura"
+            aria-labelledby="titulo-assinatura"
+        >
+            <div class="assinatura-conteudo">
+                <div class="assinatura-texto">
+                    <h2 id="titulo-assinatura">
+                        Para quem acredita em uma educação
+                        que transforma.
+                    </h2>
+                    <p>
+                        Acesse artigos e projetos exclusivos
+                        e apoie a produção independente
+                        de conhecimento.
+                    </p>
+                    <a href="/assinatura" class="botao-assinatura">
+                        Conheça os planos
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+
+                <div class="assinatura-colagem" aria-hidden="true">
                     <img
-                        src="./imagens/dialogos-internos.png"
-                        alt="Capa do livro Poemas ao Universo — Diálogos Internos, de Laura Novaes"
-                        width="1071"
-                        height="1469"
+                        src="imagens/assinatura-colagem.png"
+                        alt=""
                         loading="lazy"
+                        decoding="async"
                     >
                 </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <footer>
+        <a class="marca" href="./">
+            Vir a Ser
+        </a>
+        <a href="/sobre#contato">
+            Contato
+        </a>
+    </footer>
+
+
+    <!-- TEMPLATES DINÂMICOS -->
+
+    <!--
+        data-campo: propriedade do objeto.
+        data-href: propriedade que contém a URL.
+        data-imagem: identificação da imagem.
+        data-acesso: publico ou assinante.
+
+        Os templates serão preenchidos futuramente pelo JavaScript.
+        O tipo de acesso deverá ser definido antes da renderização.
+    -->
+
+
+
+    <template id="modelo-artigo">
+        <li>
+            <article class="artigo" data-acesso="">
+                <div data-imagem="miniatura"></div>
+                <p class="metadados">
+                    <span
+                        class="categoria"
+                        data-campo="categoria"
+                    ></span>
+                    <span aria-hidden="true">·</span>
+                    <span
+                        class="selo-acesso"
+                        data-campo="descricaoAcesso"
+                    ></span>
+                </p>
+                <h3>
+                    <a
+                        data-href="url"
+                        data-campo="titulo"
+                    ></a>
+                </h3>
+                <p data-campo="resumo"></p>
+                <footer>
+                    <time data-campo="dataPublicacao"></time>
+                    <span data-campo="tempoLeitura"></span>
+                </footer>
+            </article>
+        </li>
+    </template>
+
+
+    <template id="modelo-livro">
+        <li>
+            <article class="livro">
+                <div data-imagem="capa"></div>
                 <div>
-                    <h3>Diálogos Internos</h3>
-                    <p>
-                        Um projeto de escrita sobre memória
-                        e pertencimento.
-                    </p>
-                    <a href="/livros/dialogos-internos">
+                    <h3 data-campo="titulo"></h3>
+                    <p data-campo="sinopse"></p>
+                    <a data-href="url">
                         Conhecer o livro
                         <span aria-hidden="true">↗</span>
+                    </a>
+                    <a data-href="urlAmostra" hidden>
+                        Ler uma amostra
+                    </a>
+                    <a data-href="urlCompra" hidden>
+                        Comprar o livro
                     </a>
                 </div>
             </article>
         </li>
-      </ul>
-      <p role="status" data-estado="livros"></p>
-    </section>
+    </template>
 
-    <section aria-labelledby="titulo-projetos">
-      <header>
-        <h2 id="titulo-projetos">Projetos</h2>
-        <a href="/projetos">Todos os projetos <span aria-hidden="true">↗</span></a>
-        <!-- Exibir os controles somente quando houver projetos fora da área visível. -->
-        <div data-controles="projetos" hidden>
-          <button type="button" aria-controls="lista-projetos" data-acao="anterior"
-                  aria-label="Projeto anterior">←</button>
-          <button type="button" aria-controls="lista-projetos" data-acao="proximo"
-                  aria-label="Próximo projeto">→</button>
-        </div>
-      </header>
-      <ul id="lista-projetos" data-template="modelo-projeto">
+    <template id="modelo-projeto">
         <li>
-          <article class="projeto">
-            <div data-imagem="ilustracao"></div>
-            <h3><a href="/projetos/conscientec">ConscienTec</a></h3>
-            <p>Educação para a cidadania digital, com foco em privacidade, inteligência artificial e desinformação.</p>
-          </article>
+            <article class="projeto" data-acesso="">
+                <div data-imagem="ilustracao"></div>
+                <p class="metadados">
+                    <span
+                        class="selo-acesso"
+                        data-campo="descricaoAcesso"
+                    ></span>
+                </p>
+                <h3>
+                    <a data-href="url">
+                        <span data-campo="titulo"></span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </h3>
+                <p data-campo="descricao"></p>
+                <p data-campo="situacao"></p>
+            </article>
         </li>
-        <li>
-          <article class="projeto">
-            <div data-imagem="ilustracao"></div>
-            <h3><a href="/projetos/metodologia-concreto-praticas">Metodologia Concreto: Práticas</a></h3>
-            <p>Uma proposta para que cada estudante mostre o que aprendeu por meio de diferentes formas de expressão.</p>
-          </article>
-        </li>
-      </ul>
-      <p role="status" data-estado="projetos"></p>
-    </section>
-  </main>
-
-  <footer>
-    <a class="marca" href="/">Vir a Ser</a>
-    <a href="/sobre#contato">Contato</a>
-  </footer>
-
-  <!-- Clonar um li por item. Preencher os campos antes de inserir na lista.
-       data-href indica a propriedade que fornece o href do link.
-       data-imagem recebe uma imagem com src e alt quando houver arquivo.
-       Usar alt vazio para imagens decorativas e descrever informações visuais relevantes.
-       Definir width e height conforme o arquivo. Ativar links opcionais só com URL válida.
-       Omitir campos opcionais sem valor. Não repetir IDs nos itens. -->
-  <template id="modelo-artigo">
-    <li>
-      <article class="artigo">
-        <div data-imagem="miniatura"></div>
-        <p data-campo="categoria"></p>
-        <h3><a data-href="url" data-campo="titulo"></a></h3>
-        <p data-campo="resumo"></p>
-        <footer>
-          <!-- Preencher datetime com a data ISO e o texto com a data em português. -->
-          <time data-campo="dataPublicacao"></time>
-          <span data-campo="tempoLeitura"></span>
-        </footer>
-      </article>
-    </li>
-  </template>
-
-  <template id="modelo-livro">
-    <li>
-      <article class="livro">
-        <div data-imagem="capa"></div>
-        <div>
-          <h3><a data-href="url" data-campo="titulo"></a></h3>
-          <p data-campo="sinopse"></p>
-          <a data-href="urlAmostra" hidden>Ler uma amostra</a>
-          <a data-href="urlCompra" hidden>Comprar o livro</a>
-        </div>
-      </article>
-    </li>
-  </template>
-
-  <template id="modelo-projeto">
-    <li>
-      <article class="projeto">
-        <div data-imagem="ilustracao"></div>
-        <h3>
-          <a data-href="url">
-            <span data-campo="titulo"></span> <span aria-hidden="true">↗</span>
-          </a>
-        </h3>
-        <p data-campo="descricao"></p>
-        <p data-campo="situacao"></p>
-      </article>
-    </li>
-  </template>
+    </template>
 </body>
+
 </html>
