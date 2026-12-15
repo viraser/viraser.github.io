@@ -1,0 +1,114 @@
+/* Carregar após o style.css compartilhado. */
+.cabecalho nav [aria-current] {
+  text-decoration: underline var(--barro) 2px;
+  text-underline-offset: .35em;
+}
+.estante { padding-bottom: var(--espaco); }
+.abertura, .vizinhos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.abertura, .voltar, .vizinhos { padding-block: var(--intervalo); }
+.estante h1 { margin: 0; max-width: none; }
+.estante h1::after { content: none; }
+.abertura h1, .colecao h2 {
+  overflow-wrap: normal;
+  text-wrap: wrap;
+  font-size: clamp(2.7rem,5.5vw,5rem);
+  display: flex;
+  gap: .32em;
+  align-items: center;
+}
+.abertura p { font-size: 1.15em; font-style: italic; }
+.abertura h1::before, .colecao h2::before {
+  content: "";
+  flex: 0 0 .72em;
+  aspect-ratio: 1;
+  background: var(--barro);
+  clip-path: polygon(50% 0,58% 33%,86% 14%,67% 42%,100% 50%,67% 58%,86% 86%,58% 67%,50% 100%,42% 67%,14% 86%,33% 58%,0 50%,33% 42%,14% 14%,42% 33%);
+}
+.destaque { padding: clamp(1rem,2vw,2rem); background: var(--areia); }
+.arte, .amostra { display: grid; place-items: center; width: min(100%,26rem); margin: auto; }
+.arte {
+  aspect-ratio: 1;
+  background: url("../imagens/fundo-dialogos-internos.png") center/contain no-repeat;
+}
+.arte a { width: 61%; transform: translateX(-6%) rotate(-6deg); }
+.rotulo {
+  color: var(--mangue);
+  font: 700 clamp(.85rem,1.4vw,1.1rem)/1.4 var(--rotulo);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.destaque :is(h1,h2) { font-size: clamp(2.4rem,5.7vw,5.3rem); margin-block: .4em; overflow-wrap: anywhere; }
+.chamada { font-size: 1.25em; font-style: italic; line-height: 1.25; max-width: 28ch; }
+.destaque .chamada + p { margin-top: 1rem; }
+.livro div > .acao {
+  display: inline-block;
+  margin: 1.4rem 0 0;
+  background: var(--mangue);
+  color: var(--papel);
+  padding: .6em 1.2em;
+  text-decoration: none;
+  outline-color: var(--tinta);
+}
+.acao span { margin-left: .45em; }
+.livro .acao:hover { background: var(--barro); }
+.colecao { border: none; padding-bottom: 0; }
+.colecao ol {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin: var(--espaco) 0 0;
+  padding: 0;
+  gap: 2rem 1rem;
+  list-style: none;
+}
+.colecao a { display: grid; justify-items: center; text-align: center; text-decoration: none; }
+.colecao .rotulo { margin: 1.5rem 0 .25em; }
+.nome { font-size: clamp(1.1rem,2.2vw,1.9rem); line-height: 1.2; }
+.volume {
+  display: block;
+  aspect-ratio: .72;
+  overflow: hidden;
+  position: relative;
+  border-radius: 1% 2% 2% 1%;
+  box-shadow: 1px 3px 4px #35221445, 7px 14px 18px -5px #45280945;
+}
+.colecao .volume { width: min(80%,21rem); }
+.amostra .volume { width: 78%; }
+.volume img { width: 100%; height: 100%; object-fit: cover; }
+.volume::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#0003, #fff2 2%,#0002 3%,transparent 5%);
+}
+.ensino { background: #f8e3c5; }
+.ensino::before {
+  content: "";
+  position: absolute;
+  width: 67%;
+  aspect-ratio: 1;
+  background: #c75421;
+  border-radius: 50%;
+  top: 7%;
+  right: 6%;
+}
+.ensino img { position: absolute; top: 26%; height: 62%; object-fit: contain; }
+/* Recortes temporários. Ao trocar o src por capas individuais, remova estas três regras. */
+:is(.segundo,.terceiro) img { position: absolute; max-width: none; height: auto; }
+.segundo img { width: 430%; left: -166%; top: -206%; }
+.terceiro img { width: 416%; left: -284%; top: -199%; }
+@media (max-width: 768px) {
+  .colecao ol { grid-template-columns: 1fr; }
+  .colecao .volume { width: min(74%,17rem); }
+  .nome { font-size: 1.5rem; }
+  .destaque { padding-bottom: 2rem; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .volume { transition: transform .45s ease; }
+  a:hover .volume { transform: translateY(-9px) scale(1.035); }
+}

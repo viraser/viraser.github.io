@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Livros de Laura Novaes | Vir a Ser</title>
+  <meta name="description" content="Explore os três volumes de poesia e o livro de educação e tecnologia de Laura Novaes.">
+  <meta name="author" content="Laura Novaes">
+  <!-- Ao definir o domínio, incluir aqui o link canonical com a URL absoluta da página. -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../imagens/favicon.png">
+  <link rel="stylesheet" href="livros.css">
+</head>
+<body>
+  <a href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <a class="marca" href="../index.html">Vir a Ser</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="/artigos">Artigos</a></li>
+        <li><a href="/projetos">Projetos</a></li>
+        <li><a href="/literatura">Literatura</a></li>
+        <li><a href="index.html" aria-current="page">Livros</a></li>
+        <li><a href="/sobre">Sobre</a></li>
+      </ul>
+    </nav>
+    <details class="busca">
+      <summary>Busca no site</summary>
+      <form role="search" action="/busca" method="get">
+        <label for="termo">Pesquisar no site</label>
+        <input id="termo" name="q" type="search" placeholder="Pesquisar no site…" required>
+        <button type="submit">Pesquisar</button>
+      </form>
+    </details>
+  </header>
+
+  <main class="estante" id="conteudo" tabindex="-1">
+    <header class="abertura">
+      <h1>Livros</h1>
+    </header>
+
+    <!-- Título, chamada e capa provisórios. -->
+    <article class="livro destaque" aria-labelledby="educacao">
+      <div class="arte">
+        <a href="educacao-tecnologia.html" aria-label="Conhecer Educação e Tecnologia"><span class="volume ensino"><img src="../imagens/olho.png" alt=""></span></a>
+      </div>
+      <div>
+        <p class="rotulo">Em destaque</p>
+        <h2 id="educacao">Educação e Tecnologia</h2>
+        <p class="chamada">Como as telas mudam o jeito de aprender, conviver e imaginar?</p>
+        <a class="acao" href="educacao-tecnologia.html">Conhecer o livro <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <section class="colecao" aria-labelledby="poesia">
+      <h2 id="poesia">Outras obras</h2>
+      <!-- As capas II e III usam a prévia aprovada até receberem as artes finais. -->
+      <ol>
+        <li>
+          <a href="dialogos-internos.html">
+            <span class="volume primeiro"><img src="../imagens/capa-dialogos.webp" alt=""></span>
+            <span class="rotulo">Poesia · Vol. I</span>
+            <span class="nome">Poemas ao Universo</span>
+          </a>
+        </li>
+        <li>
+          <a href="poesias-vol-ii.html">
+            <span class="volume segundo"><img src="../imagens/estudo.png" alt=""></span>
+            <span class="rotulo">Poesia · Vol. II</span>
+            <span class="nome">Poesias ao Universo</span>
+          </a>
+        </li>
+        <li>
+          <a href="poesias-vol-iii.html">
+            <span class="volume terceiro"><img src="../imagens/estudo.png" alt=""></span>
+            <span class="rotulo">Poesia · Vol. III</span>
+            <span class="nome">Poesias ao Universo</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <a class="marca" href="../index.html">Vir a Ser</a>
+    <a href="/sobre#contato">Contato</a>
+  </footer>
+</body>
+</html>
