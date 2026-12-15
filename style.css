@@ -24,7 +24,8 @@
   --titulo: "Instrument Serif", "Times New Roman", serif;
   --rotulo: "DM Sans", Arial, sans-serif;
   --margem: clamp(1rem, 3.4vw, 4rem);
-  --largura: min(82rem, 100% - 2 * var(--margem));
+  --limite: 82rem;
+  --largura: min(var(--limite), 100% - 2 * var(--margem));
   --espaco: clamp(1.6rem, 3.6vw, 3.5rem);
   --intervalo: clamp(1rem, 2vw, 2rem);
   --linha: 1px solid currentColor;
@@ -95,6 +96,30 @@ h1, h2, h3, .marca {
 }
 nav a, .busca summary { display: flex; align-items: center; min-height: 44px; }
 
+/* Links de assinatura */
+.botao-assine, .botao-assinatura {
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .35em 1em;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.botao-assine {
+  background: var(--mangue);
+  color: var(--papel);
+  outline-color: var(--mangue);
+}
+.botao-assinatura {
+  display: inline-flex;
+  gap: .55em;
+  background: var(--papel);
+  color: var(--mangue);
+  outline-color: var(--papel);
+  margin-top: 1.35em;
+  padding-block: .65em;
+}
+
 /* Pesquisa com details e summary */
 .busca summary {
   justify-content: center;
@@ -137,7 +162,7 @@ nav a, .busca summary { display: flex; align-items: center; min-height: 44px; }
   gap: var(--intervalo);
   padding-block: var(--espaco);
 }
-.apresentacao p:first-child, .artigo > p:first-of-type, #titulo-livros {
+.apresentacao p:first-child, .metadados, #titulo-livros {
   color: var(--mangue);
   font: 700 clamp(.85rem, 1.4vw, 1.15rem)/1.35 var(--rotulo);
   text-transform: uppercase;
@@ -190,7 +215,27 @@ h2 { overflow-wrap: normal; font-size: clamp(2rem, 4vw, 3.8rem); }
 main ul { display: grid; gap: 2rem var(--intervalo); }
 h3 { font-size: clamp(2rem, 3.6vw, 3.4rem); }
 article h3 + p { margin-top: .6em; }
-.artigo > p:first-of-type { margin-block: .9rem .45rem; }
+/* Acesso aos conteúdos. O texto do selo permanece no HTML. */
+.metadados {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2em .45em;
+  margin-block: .9rem .45rem;
+  font-size: clamp(.8rem, 1.15vw, 1rem);
+}
+.selo-acesso {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+}
+[data-acesso="assinante"] .selo-acesso::after {
+  content: "";
+  width: .88em;
+  height: 1.05em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath fill-rule='evenodd' d='M3 8V5a5 5 0 0 1 10 0v3h1q2 0 2 2v8q0 2-2 2H2q-2 0-2-2v-8q0-2 2-2zm2 0h6V5a3 3 0 0 0-6 0zm2 7v2h2v-2a2 2 0 1 0-2 0'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .artigo footer, .projeto [data-campo="situacao"] {
   display: flex;
   flex-wrap: wrap;
@@ -203,10 +248,11 @@ article h3 + p { margin-top: .6em; }
 /* Miniaturas e ilustrações */
 :is([data-imagem="miniatura"], [data-imagem="ilustracao"]) {
   overflow: hidden;
+  aspect-ratio: 1.4;
   background: var(--areia) center / cover no-repeat;
 }
-[data-imagem="miniatura"] { aspect-ratio: 1.4; }
-[data-imagem="ilustracao"] { aspect-ratio: 1.7; margin-bottom: .65rem; }
+
+
 :is([data-imagem="miniatura"], [data-imagem="ilustracao"]) img {
   width: 100%;
   height: 100%;
@@ -228,7 +274,48 @@ section:has(#titulo-livros) {
 }
 .livro h3 { font-size: clamp(2.7rem, 6vw, 5.8rem); }
 .livro div > a { display: inline-block; margin: .9rem .7rem 0 0; }
+/* ==================== ANIMAÇÃO DO LIVRO ==================== */
 
+.livro [data-imagem="capa"] img {
+    position: relative;
+
+    transition:
+        transform 0.5s ease,
+        filter 0.5s ease;
+
+    transform: translateX(-5%) rotate(-3deg);
+
+    filter:
+        brightness(1.12)
+        contrast(1.05)
+        drop-shadow(10px 15px 12px rgba(55, 34, 15, 0.22));
+}
+
+@media (hover: hover) {
+
+    .livro [data-imagem="capa"]:hover img {
+
+        transform:
+            translateX(-5%)
+            translateY(-15px)
+            rotate(0deg)
+            scale(1.06);
+
+        filter:
+            brightness(1.16)
+            contrast(1.05)
+            drop-shadow(18px 25px 20px rgba(55, 34, 15, 0.32));
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .livro [data-imagem="capa"] img {
+        transition: none;
+    }
+
+}
 /* A arte permanece fixa enquanto a capa se move. */
 .capa-dialogos-internos {
   --arte-livro: url("./imagens/fundo-dialogos-internos.png");
@@ -254,10 +341,47 @@ section:has(#titulo-livros) {
 .projeto h3 { font-size: clamp(1.9rem, 3.1vw, 3rem); }
 [data-controles] button { width: 46px; height: 46px; border-radius: 50%; padding: 0; }
 [data-controles] button:disabled { opacity: .55; cursor: default; }
+/* O fundo se estende até as bordas sem alargar o conteúdo. */
+main > .assinatura {
+  color: var(--papel);
+  background: var(--mangue);
+  border: 0;
+  box-shadow: 0 0 0 100vmax var(--mangue);
+  clip-path: inset(0 -100vmax);
+  position: relative;
+}
+.assinatura::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-bottom: var(--linha);
+}
+.assinatura-conteudo {
+  display: grid;
+  align-items: center;
+  gap: var(--intervalo);
+}
+.assinatura-texto h2 {
+  font-size: clamp(2.5rem, 5.2vw, 4.9rem);
+  max-width: 17ch;
+  line-height: 1.04;
+}
+.assinatura-texto p {
+  max-width: 34ch;
+  margin-top: 1em;
+  font-size: 1.1em;
+}
+.assinatura-colagem img {
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+/* Rodapé */
 body > footer {
   background: var(--mangue);
   color: var(--papel);
-  padding: 1.25rem max(var(--margem), (100% - 82rem)/2);
+  padding: 1.25rem max(var(--margem), (100% - var(--limite))/2);
 }
 body > footer .marca { font-size: clamp(2rem, 4vw, 3.5rem); }
 
@@ -265,9 +389,11 @@ body > footer .marca { font-size: clamp(2rem, 4vw, 3.5rem); }
 @media (max-width: 30rem) {
   .cabecalho ul { column-gap: .65rem; font-size: .95rem; }
   .cabecalho nav { margin-inline: -.45rem; }
+  .botao-assine { padding-inline: .6em; }
   h1 { font-size: clamp(3rem, 14vw, 4rem); }
 }
 @media (max-width: 22rem) {
+  .cabecalho ul { row-gap: .3rem; }
   .cabecalho li { flex-basis: 28%; }
   nav a { justify-content: center; }
 }
@@ -279,7 +405,8 @@ body > footer .marca { font-size: clamp(2rem, 4vw, 3.5rem); }
 @media (min-width: 48rem) {
   .apresentacao { grid-template-columns: 34% 1fr; }
   h1 { font-size: clamp(3.3rem, 7.5vw, 6.6rem); }
-  #lista-artigos { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  #lista-artigos, #lista-projetos { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .assinatura-conteudo { grid-template-columns: 45% 1fr; }
 }
 /* A composição do livro muda de coluna somente acima de 768px. */
 @media (width <= 768px) {
@@ -306,23 +433,24 @@ body > footer .marca { font-size: clamp(2rem, 4vw, 3.5rem); }
 /* Interações e movimento */
 @media (hover: hover) {
   a:hover, summary:hover { color: var(--barro); text-decoration: underline; }
+  .botao-assine:hover, .botao-assinatura:hover { background: var(--barro); color: white; text-decoration: none; }
   body > footer a:hover { color: var(--papel); }
-
-  .livro [data-imagem="capa"]:hover img {
-    transform: translateX(-5%) translateY(-15px) rotate(0deg) scale(1.06);
-    filter: brightness(1.16) contrast(1.05)
-            drop-shadow(18px 25px 20px rgba(55, 34, 15, .32));
-  }
 }
-
 @media (prefers-reduced-motion: no-preference) {
-  a { transition: color .2s; }
+  a { transition: color .2s, background-color .2s; }
+  .assinatura-colagem img { transition: transform .5s ease; }
   [data-imagem]:not([data-imagem="capa"]) img,
   h2::before { transition: transform .35s ease-out; }
   [data-imagem="capa"] img { transition: transform .5s ease, filter .5s ease; }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .livro [data-imagem="capa"]:hover img {
+    transform: translateX(-5%) translateY(-15px) rotate(0deg) scale(1.06);
+    filter: brightness(1.16) contrast(1.05)
+            drop-shadow(18px 25px 20px rgba(55, 34, 15, .32));
+  }
   article:hover [data-imagem]:not([data-imagem="capa"]) img { transform: scale(1.035); }
-  section:hover h2::before { transform: rotate(45deg) }
+  section:hover h2::before { transform: rotate(45deg); }
+  .assinatura-colagem:hover img { transform: translateY(-6px); }
 }
